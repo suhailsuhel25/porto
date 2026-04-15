@@ -1,0 +1,181 @@
+/* ============================
+   CUSTOM STYLES & ANIMATIONS
+   ============================ */
+
+/* Smooth scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0d0d0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #2a2a2a;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3a3a3a;
+}
+
+/* ---- Slow Pulse Animation ---- */
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 6s ease-in-out infinite;
+}
+
+.delay-1000 {
+  animation-delay: 1s;
+}
+
+/* ---- Navbar Background on Scroll ---- */
+#navbar.scrolled {
+  background: rgba(13, 13, 13, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(69, 69, 69, 0.3);
+}
+
+#navbar.scrolled .nav-link {
+  font-size: 0.8125rem;
+}
+
+/* ---- Reveal Animations ---- */
+.reveal-up,
+.reveal-left,
+.reveal-right {
+  opacity: 0;
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1),
+              transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-up {
+  transform: translateY(40px);
+}
+
+.reveal-left {
+  transform: translateX(-40px);
+}
+
+.reveal-right {
+  transform: translateX(40px);
+}
+
+.reveal-up.revealed,
+.reveal-left.revealed,
+.reveal-right.revealed {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* Stagger children */
+.reveal-up:nth-child(2) { transition-delay: 0.1s; }
+.reveal-up:nth-child(3) { transition-delay: 0.2s; }
+.reveal-up:nth-child(4) { transition-delay: 0.3s; }
+.reveal-up:nth-child(5) { transition-delay: 0.4s; }
+.reveal-up:nth-child(6) { transition-delay: 0.5s; }
+
+/* ---- Skill Card Shine Effect ---- */
+.skill-card {
+  position: relative;
+  overflow: hidden;
+}
+
+.skill-card::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg,
+    transparent 0%,
+    rgba(216, 127, 53, 0.03) 25%,
+    transparent 50%
+  );
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+
+.skill-card:hover::before {
+  opacity: 1;
+  animation: rotate-shine 4s linear infinite;
+}
+
+@keyframes rotate-shine {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ---- Project Card Hover Glow ---- */
+.project-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0;
+  transition: opacity 0.5s;
+  background: radial-gradient(
+    600px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
+    rgba(216, 127, 53, 0.06),
+    transparent 40%
+  );
+  pointer-events: none;
+}
+
+.project-card:hover::after {
+  opacity: 1;
+}
+
+/* ---- Active Nav Link ---- */
+.nav-link.active {
+  color: #d87f35;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: rgba(216, 127, 53, 0.3);
+  color: #f2d7b6;
+}
+
+/* ---- Custom Focus ---- */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid #d87f35;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* ---- Mobile Menu Slide ---- */
+#mobile-menu {
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+#mobile-menu.open {
+  display: block;
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: all;
+}
+
+/* ---- Smooth section transitions ---- */
+section {
+  position: relative;
+}
+
+/* ---- Responsive tweaks ---- */
+@media (max-width: 640px) {
+  #hero h1 {
+    font-size: 2.75rem;
+  }
+}

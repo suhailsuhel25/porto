@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sintech — Web Developer Portfolio</title>
+  <meta name="description" content="Sintech — Web Developer profesional yang membangun website modern, responsif, dan berkualitas tinggi. Hubungi saya untuk kebutuhan website Anda." />
+  <meta name="keywords" content="web developer, portfolio, website, modern, responsive, freelance" />
+  <meta name="author" content="Sintech" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#fdf8f0',
+              100: '#f9eddb',
+              200: '#f2d7b6',
+              300: '#e9bb87',
+              400: '#df9956',
+              500: '#d87f35',
+              600: '#c9662a',
+              700: '#a74e25',
+              800: '#864024',
+              900: '#6d3620',
+            },
+            dark: {
+              50: '#f6f6f6',
+              100: '#e7e7e7',
+              200: '#d1d1d1',
+              300: '#b0b0b0',
+              400: '#888888',
+              500: '#6d6d6d',
+              600: '#5d5d5d',
+              700: '#4f4f4f',
+              800: '#454545',
+              900: '#1a1a1a',
+              950: '#0d0d0d',
+            },
+          },
+        },
+      },
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="bg-dark-950 text-dark-200 font-sans antialiased selection:bg-brand-500/30 selection:text-brand-200">
+
+  <!-- ============ NAVBAR ============ -->
+  <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <!-- Logo -->
+      <a href="#hero" class="flex items-center gap-2 group">
+        <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white font-bold text-sm group-hover:scale-110 transition-transform duration-300">S</div>
+        <span class="text-lg font-bold text-white tracking-tight">Sintech<span class="text-brand-500">.</span></span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <ul class="hidden md:flex items-center gap-8">
+        <li><a href="#about" class="nav-link text-sm font-medium text-dark-400 hover:text-white transition-colors duration-300">About</a></li>
+        <li><a href="#skills" class="nav-link text-sm font-medium text-dark-400 hover:text-white transition-colors duration-300">Skills</a></li>
+        <li><a href="#projects" class="nav-link text-sm font-medium text-dark-400 hover:text-white transition-colors duration-300">Projects</a></li>
+        <li><a href="#contact" class="nav-link text-sm font-medium text-dark-400 hover:text-white transition-colors duration-300">Contact</a></li>
+      </ul>
+
+      <!-- CTA + Mobile Toggle -->
+      <div class="flex items-center gap-4">
+        <a href="#contact" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold rounded-full transition-all duration-300 hover:shadow-lg hover:shadow-brand-600/25">
+          Hubungi Saya
+        </a>
+        <button id="mobile-toggle" class="md:hidden w-10 h-10 rounded-lg bg-dark-900/80 border border-dark-800 flex items-center justify-center text-dark-300 hover:text-white transition-colors" aria-label="Toggle menu">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="md:hidden hidden">
+      <div class="mx-6 mb-4 p-4 bg-dark-900/95 backdrop-blur-xl border border-dark-800 rounded-2xl">
+        <ul class="flex flex-col gap-1">
+          <li><a href="#about" class="mobile-link block px-4 py-3 text-sm font-medium text-dark-300 hover:text-white hover:bg-dark-800/50 rounded-xl transition-all">About</a></li>
+          <li><a href="#skills" class="mobile-link block px-4 py-3 text-sm font-medium text-dark-300 hover:text-white hover:bg-dark-800/50 rounded-xl transition-all">Skills</a></li>
+          <li><a href="#projects" class="mobile-link block px-4 py-3 text-sm font-medium text-dark-300 hover:text-white hover:bg-dark-800/50 rounded-xl transition-all">Projects</a></li>
+          <li><a href="#contact" class="mobile-link block px-4 py-3 text-sm font-medium text-dark-300 hover:text-white hover:bg-dark-800/50 rounded-xl transition-all">Contact</a></li>
+        </ul>
+        <div class="mt-3 pt-3 border-t border-dark-800">
+          <a href="#contact" class="mobile-link block w-full text-center px-4 py-3 bg-brand-600 hover:bg-brand-500 text-white text-sm font-semibold rounded-xl transition-all">Hubungi Saya</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ HERO SECTION ============ -->
+  <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <!-- Ambient Background -->
+    <div class="absolute inset-0">
+      <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-brand-600/10 rounded-full blur-[128px] animate-pulse-slow"></div>
+      <div class="absolute bottom-1/4 right-1/4 w-80 h-80 bg-brand-500/8 rounded-full blur-[100px] animate-pulse-slow delay-1000"></div>
+      <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-brand-700/5 rounded-full blur-[150px]"></div>
+    </div>
+
+    <!-- Grid Pattern -->
+    <div class="absolute inset-0 bg-[linear-gradient(rgba(255,255,255,0.015)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.015)_1px,transparent_1px)] bg-[size:64px_64px]"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center">
+      <!-- Status Badge -->
+      <div class="reveal-up mb-8 inline-flex items-center gap-2 px-4 py-2 bg-dark-900/60 border border-dark-800 rounded-full backdrop-blur-sm">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+        <span class="text-xs font-medium text-dark-400">Available for new projects</span>
+      </div>
+
+      <!-- Name -->
+      <h1 class="reveal-up text-5xl sm:text-6xl lg:text-7xl font-black text-white leading-[1.1] tracking-tight mb-6">
+        Halo, saya<br />
+        <span class="bg-gradient-to-r from-brand-400 via-brand-500 to-brand-600 bg-clip-text text-transparent">Sintech</span>
+      </h1>
+
+      <!-- Role -->
+      <div class="reveal-up mb-6">
+        <span class="inline-flex items-center gap-2 px-4 py-2 bg-dark-900/50 border border-dark-800 rounded-full text-sm font-mono text-brand-400">
+          <i data-lucide="code-2" class="w-4 h-4"></i>
+          Web Developer
+        </span>
+      </div>
+
+      <!-- Tagline -->
+      <p class="reveal-up text-lg sm:text-xl text-dark-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+        Membangun website <span class="text-dark-200 font-medium">modern</span> dan <span class="text-dark-200 font-medium">responsif</span> yang tidak hanya indah, tetapi juga <span class="text-dark-200 font-medium">berkinerja tinggi</span> dan memberikan pengalaman pengguna terbaik.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="reveal-up flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#contact" class="group inline-flex items-center gap-2 px-7 py-3.5 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-brand-600/20 hover:-translate-y-0.5">
+          <i data-lucide="send" class="w-4 h-4 group-hover:translate-x-0.5 transition-transform"></i>
+          Hubungi Saya
+        </a>
+        <a href="#projects" class="group inline-flex items-center gap-2 px-7 py-3.5 bg-dark-900/50 hover:bg-dark-800/80 border border-dark-700 hover:border-dark-600 text-white font-semibold rounded-full transition-all duration-300 hover:-translate-y-0.5 backdrop-blur-sm">
+          <i data-lucide="folder-open" class="w-4 h-4 group-hover:scale-110 transition-transform"></i>
+          Lihat Project
+        </a>
+      </div>
+
+      <!-- Scroll Indicator -->
+      <div class="absolute bottom-10 left-1/2 -translate-x-1/2 reveal-up">
+        <a href="#about" class="flex flex-col items-center gap-2 text-dark-600 hover:text-dark-400 transition-colors">
+          <span class="text-[10px] uppercase tracking-[3px] font-medium">Scroll</span>
+          <div class="w-5 h-8 rounded-full border-2 border-current flex justify-center pt-1.5">
+            <div class="w-1 h-2 bg-current rounded-full animate-bounce"></div>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT SECTION ============ -->
+  <section id="about" class="py-24 lg:py-32 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="reveal-up mb-16">
+        <span class="text-xs uppercase tracking-[4px] font-semibold text-brand-500 mb-4 block">Tentang Saya</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+          Mengenal Lebih<br/>
+          <span class="text-dark-400">Dekat</span>
+        </h2>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-12 lg:gap-16 items-start">
+        <!-- About Text -->
+        <div class="reveal-left space-y-6">
+          <p class="text-dark-300 leading-relaxed text-lg">
+            Saya adalah seorang <span class="text-white font-medium">Web Developer</span> dengan passion yang besar dalam membangun solusi digital. Saya percaya bahwa sebuah website yang baik bukan hanya tentang tampilan, tetapi juga tentang <span class="text-brand-400">pengalaman</span>, <span class="text-brand-400">performa</span>, dan <span class="text-brand-400">fungsionalitas</span>.
+          </p>
+          <p class="text-dark-400 leading-relaxed">
+            Dengan pengalaman dalam pengembangan web, saya terbiasa bekerja dari konsep hingga deployment. Saya fokus pada penulisan kode yang bersih, arsitektur yang scalable, dan desain yang intuitif.
+          </p>
+          <p class="text-dark-400 leading-relaxed">
+            Saya selalu terbuka untuk tantangan baru dan kolaborasi yang bermakna. Mari kita wujudkan ide Anda menjadi website yang luar biasa.
+          </p>
+        </div>
+
+        <!-- Stats / Values -->
+        <div class="reveal-right">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="p-6 bg-dark-900/50 border border-dark-800/60 rounded-2xl hover:border-brand-600/30 transition-all duration-500 group">
+              <div class="w-11 h-11 rounded-xl bg-brand-600/10 flex items-center justify-center mb-4 group-hover:bg-brand-600/20 transition-colors">
+                <i data-lucide="palette" class="w-5 h-5 text-brand-500"></i>
+              </div>
+              <h3 class="text-white font-semibold mb-1">UI/UX Design</h3>
+              <p class="text-dark-500 text-sm">Desain modern & intuitif</p>
+            </div>
+            <div class="p-6 bg-dark-900/50 border border-dark-800/60 rounded-2xl hover:border-brand-600/30 transition-all duration-500 group">
+              <div class="w-11 h-11 rounded-xl bg-brand-600/10 flex items-center justify-center mb-4 group-hover:bg-brand-600/20 transition-colors">
+                <i data-lucide="smartphone" class="w-5 h-5 text-brand-500"></i>
+              </div>
+              <h3 class="text-white font-semibold mb-1">Responsive</h3>
+              <p class="text-dark-500 text-sm">Tampilan sempurna di semua device</p>
+            </div>
+            <div class="p-6 bg-dark-900/50 border border-dark-800/60 rounded-2xl hover:border-brand-600/30 transition-all duration-500 group">
+              <div class="w-11 h-11 rounded-xl bg-brand-600/10 flex items-center justify-center mb-4 group-hover:bg-brand-600/20 transition-colors">
+                <i data-lucide="zap" class="w-5 h-5 text-brand-500"></i>
+              </div>
+              <h3 class="text-white font-semibold mb-1">Performance</h3>
+              <p class="text-dark-500 text-sm">Kecepatan loading optimal</p>
+            </div>
+            <div class="p-6 bg-dark-900/50 border border-dark-800/60 rounded-2xl hover:border-brand-600/30 transition-all duration-500 group">
+              <div class="w-11 h-11 rounded-xl bg-brand-600/10 flex items-center justify-center mb-4 group-hover:bg-brand-600/20 transition-colors">
+                <i data-lucide="shield-check" class="w-5 h-5 text-brand-500"></i>
+              </div>
+              <h3 class="text-white font-semibold mb-1">Clean Code</h3>
+              <p class="text-dark-500 text-sm">Kode terstruktur & maintainable</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SKILLS SECTION ============ -->
+  <section id="skills" class="py-24 lg:py-32 relative">
+    <!-- Background accent -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-dark-900/30 to-transparent"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="reveal-up mb-16 text-center">
+        <span class="text-xs uppercase tracking-[4px] font-semibold text-brand-500 mb-4 block">Tech Stack</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+          Teknologi yang<br/>
+          <span class="text-dark-400">Saya Kuasai</span>
+        </h2>
+        <p class="text-dark-400 max-w-lg mx-auto">
+          Tools dan teknologi yang saya gunakan sehari-hari untuk membangun produk digital berkualitas tinggi.
+        </p>
+      </div>
+
+      <!-- Skills Grid -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-4">
+        <!-- HTML -->
+        <div class="reveal-up skill-card group p-5 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-[#E34F26]/40 hover:bg-[#E34F26]/5 transition-all duration-500 cursor-default">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-[#E34F26]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <svg viewBox="0 0 128 128" class="w-8 h-8"><path fill="#E34F26" d="M19.1 112.5L9.6 0h108.8l-9.5 112.4L64 128z"/><path fill="#EF652A" d="M64 117.2l38.4-10.6 8.1-91H64z"/><path fill="#EBEBEB" d="M64 52.6H45.7l-1.3-14.4H64V24H30.3l.3 3.6 3.5 39H64zm0 36.2l-.1 0-15.3-4.1-1-11H33.6l1.9 21.2 28.4 7.9.1 0z"/><path fill="#fff" d="M64 52.6v14.2h16.9l-1.6 17.9-15.3 4.1v14.8l28.5-7.9.2-2.3 3.3-36.5.3-3.6H64zm0-28.6v14.2h32.3l.3-3.3.6-6.6.3-4.3z"/></svg>
+          </div>
+          <span class="text-sm font-semibold text-dark-300 group-hover:text-white transition-colors">HTML5</span>
+        </div>
+
+        <!-- CSS -->
+        <div class="reveal-up skill-card group p-5 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-[#1572B6]/40 hover:bg-[#1572B6]/5 transition-all duration-500 cursor-default">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-[#1572B6]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <svg viewBox="0 0 128 128" class="w-8 h-8"><path fill="#1572B6" d="M19.1 112.5L9.6 0h108.8l-9.5 112.4L64 128z"/><path fill="#33A9DC" d="M64 117.2l38.4-10.6 8.1-91H64z"/><path fill="#EBEBEB" d="M64 52.6H45.7l-1.3-14.4H64V24H30.3l.3 3.6 3.5 39H64zm0 36.2l-.1 0-15.3-4.1-1-11H33.6l1.9 21.2 28.4 7.9.1 0z"/><path fill="#fff" d="M64 52.6v14.2h16.9l-1.6 17.9-15.3 4.1v14.8l28.5-7.9.2-2.3 3.3-36.5.3-3.6H64zm0-28.6v14.2h32.3l.3-3.3.6-6.6.3-4.3z"/></svg>
+          </div>
+          <span class="text-sm font-semibold text-dark-300 group-hover:text-white transition-colors">CSS3</span>
+        </div>
+
+        <!-- JavaScript -->
+        <div class="reveal-up skill-card group p-5 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-[#F7DF1E]/40 hover:bg-[#F7DF1E]/5 transition-all duration-500 cursor-default">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-[#F7DF1E]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <svg viewBox="0 0 128 128" class="w-8 h-8"><path fill="#F7DF1E" d="M2 2h124v124H2z"/><path d="M74 107.8c2.7 4.5 6.3 7.8 12.6 7.8 5.3 0 8.7-2.6 8.7-6.3 0-4.4-3.5-5.9-9.3-8.5l-3.2-1.4c-9.2-3.9-15.3-8.8-15.3-19.2 0-9.6 7.3-16.8 18.7-16.8 8.1 0 14 2.8 18.2 10.2l-10 6.4c-2.2-3.9-4.6-5.5-8.3-5.5-3.8 0-6.2 2.4-6.2 5.5 0 3.9 2.4 5.4 8 7.8l3.2 1.4c10.9 4.7 17 9.4 17 20.1 0 11.5-9.1 17.8-21.2 17.8-11.9 0-19.6-5.7-23.3-13.1L74 107.8zm-33 1.1c2 3.5 3.8 6.5 8.2 6.5 4.2 0 6.8-1.6 6.8-8V64h13v43.6c0 13.2-7.7 19.2-19 19.2-10.2 0-16.1-5.3-19.1-11.6l10.1-6.3z" fill="#000"/></svg>
+          </div>
+          <span class="text-sm font-semibold text-dark-300 group-hover:text-white transition-colors">JavaScript</span>
+        </div>
+
+        <!-- React -->
+        <div class="reveal-up skill-card group p-5 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-[#61DAFB]/40 hover:bg-[#61DAFB]/5 transition-all duration-500 cursor-default">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-[#61DAFB]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <svg viewBox="0 0 128 128" class="w-8 h-8"><g fill="#61DAFB"><circle cx="64" cy="64" r="11.4"/><path d="M107.3 45.2c-2.2-.8-4.5-1.6-6.9-2.3.6-2.4 1.1-4.8 1.5-7.1 2.1-13.2-.2-22.5-6.6-26.1-1.9-1.1-4-1.6-6.4-1.6-7 0-15.9 5.2-24.9 13.9-9-8.7-17.9-13.9-24.9-13.9-2.4 0-4.5.5-6.4 1.6-6.4 3.7-8.7 13-6.6 26.1.4 2.3.9 4.7 1.5 7.1-2.4.7-4.7 1.4-6.9 2.3C8.2 50 1.4 56.6 1.4 64s6.9 14 19.3 18.8c2.2.8 4.5 1.6 6.9 2.3-.6 2.4-1.1 4.8-1.5 7.1-2.1 13.2.2 22.5 6.6 26.1 1.9 1.1 4 1.6 6.4 1.6 7 0 15.9-5.2 24.9-13.9 9 8.7 17.9 13.9 24.9 13.9 2.4 0 4.5-.5 6.4-1.6 6.4-3.7 8.7-13 6.6-26.1-.4-2.3-.9-4.7-1.5-7.1 2.4-.7 4.7-1.4 6.9-2.3 12.5-4.8 19.3-11.4 19.3-18.8s-6.8-14-19.3-18.8zM92.5 14.7c4.1 2.4 5.5 9.8 3.8 20.3-.3 2.1-.8 4.3-1.4 6.6-5.2-1.2-10.7-2-16.5-2.5-3.4-4.8-6.9-9.1-10.4-13 7.4-7.3 14.9-12.3 21-12.3 1.3 0 2.5.3 3.5.9zM81.3 74c-1.8 3.2-3.9 6.4-6.1 9.6-3.7.3-7.4.4-11.2.4-3.9 0-7.6-.1-11.2-.4-2.2-3.2-4.2-6.4-6-9.6-1.9-3.3-3.7-6.7-5.3-10 1.6-3.3 3.4-6.7 5.3-10 1.8-3.2 3.9-6.4 6.1-9.6 3.7-.3 7.4-.4 11.2-.4 3.9 0 7.6.1 11.2.4 2.2 3.2 4.2 6.4 6 9.6 1.9 3.3 3.7 6.7 5.3 10-1.6 3.3-3.4 6.7-5.3 10zm8.3-3.3c1.5 3.5 2.7 6.9 3.8 10.3-3.4.8-7 1.4-10.8 1.9 1.2-1.9 2.5-3.9 3.6-6 1.2-2 2.3-4.1 3.4-6.2zM64 97.8c-2.4-2.6-4.7-5.4-6.9-8.3 2.3.1 4.6.2 6.9.2 2.3 0 4.6-.1 6.9-.2-2.2 2.9-4.5 5.7-6.9 8.3zm-18.6-15c-3.8-.5-7.4-1.1-10.8-1.9 1.1-3.3 2.3-6.8 3.8-10.3 1.1 2 2.2 4.1 3.4 6.1 1.2 2.1 2.4 4.1 3.6 6.1zm-7-25.5c-1.5-3.5-2.7-6.9-3.8-10.3 3.4-.8 7-1.4 10.8-1.9-1.2 1.9-2.5 3.9-3.6 6-1.2 2-2.3 4.1-3.4 6.2zM64 30.2c2.4 2.6 4.7 5.4 6.9 8.3-2.3-.1-4.6-.2-6.9-.2-2.3 0-4.6.1-6.9.2 2.2-2.9 4.5-5.7 6.9-8.3zm22.2 21l-3.6-6c3.8.5 7.4 1.1 10.8 1.9-1.1 3.3-2.3 6.8-3.8 10.3-1.1-2.1-2.2-4.2-3.4-6.2zM31.7 35c-1.7-10.5-.3-17.9 3.8-20.3 1-.6 2.2-.9 3.5-.9 6 0 13.5 4.9 21 12.3-3.5 3.8-7 8.2-10.4 13-5.8.5-11.3 1.4-16.5 2.5-.6-2.3-1-4.5-1.4-6.6zM7 64c0-4.7 5.7-9.7 15.7-13.4 2-.8 4.2-1.5 6.4-2.1 1.6 5.2 3.8 10.5 6.4 16-2.7 5.4-4.8 10.8-6.4 16-2.2-.6-4.4-1.3-6.4-2.1C12.7 73.7 7 68.7 7 64zm24.7 41.3c-4.1-2.4-5.5-9.8-3.8-20.3.3-2.1.8-4.3 1.4-6.6 5.2 1.2 10.7 2 16.5 2.5 3.4 4.8 6.9 9.1 10.4 13-7.4 7.3-14.9 12.3-21 12.3-1.3 0-2.5-.3-3.5-.9zm65.1-20.3c1.7 10.5.3 17.9-3.8 20.3-1 .6-2.2.9-3.5.9-6 0-13.5-4.9-21-12.3 3.5-3.8 7-8.2 10.4-13 5.8-.5 11.3-1.4 16.5-2.5.6 2.3 1 4.5 1.4 6.6zm9.9-18.6c-2 .8-4.2 1.5-6.4 2.1-1.6-5.2-3.8-10.5-6.4-16 2.7-5.4 4.8-10.8 6.4-16 2.2.6 4.4 1.3 6.4 2.1 10 3.7 15.7 8.7 15.7 13.4 0 4.7-5.7 9.7-15.7 13.4z"/></g></svg>
+          </div>
+          <span class="text-sm font-semibold text-dark-300 group-hover:text-white transition-colors">React.js</span>
+        </div>
+
+        <!-- Tailwind -->
+        <div class="reveal-up skill-card group p-5 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-[#06B6D4]/40 hover:bg-[#06B6D4]/5 transition-all duration-500 cursor-default">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-[#06B6D4]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <svg viewBox="0 0 128 128" class="w-8 h-8"><path d="M64.004 25.602c-17.067 0-27.73 8.53-32 25.597 6.398-8.531 13.867-11.73 22.398-9.597 4.871 1.214 8.352 4.746 12.207 8.66C72.883 56.629 80.145 64 96.004 64c17.066 0 27.73-8.531 32-25.602-6.399 8.536-13.869 11.735-22.399 9.602-4.87-1.215-8.347-4.746-12.207-8.66-6.27-6.367-13.53-13.738-29.394-13.738zM32.004 64c-17.066 0-27.73 8.531-32 25.602C6.402 81.066 13.872 77.867 22.402 80c4.871 1.215 8.352 4.746 12.207 8.66 6.274 6.367 13.536 13.738 29.395 13.738 17.066 0 27.73-8.53 32-25.597-6.399 8.531-13.869 11.73-22.399 9.597-4.87-1.214-8.347-4.746-12.207-8.66C55.128 71.371 47.868 64 32.004 64z" fill="#06B6D4"/></svg>
+          </div>
+          <span class="text-sm font-semibold text-dark-300 group-hover:text-white transition-colors">Tailwind</span>
+        </div>
+
+        <!-- PHP/Laravel -->
+        <div class="reveal-up skill-card group p-5 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-[#FF2D20]/40 hover:bg-[#FF2D20]/5 transition-all duration-500 cursor-default">
+          <div class="w-14 h-14 mx-auto mb-3 rounded-xl bg-[#FF2D20]/10 flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+            <svg viewBox="0 0 128 128" class="w-8 h-8"><path fill="#FF2D20" d="M64 4C30 4 2.5 24.3.2 50.7c-1.4 16 5.3 30.8 17.2 41.4C30.8 103.7 46.8 110 64 110s33.2-6.3 46.6-17.9c11.9-10.6 18.6-25.4 17.2-41.4C125.5 24.3 98 4 64 4zm0 94c-14.3 0-27.4-5-37.6-14.3C16.6 74.9 11.3 63 12.3 50.8 14 30.3 37 14 64 14s50 16.3 51.7 36.8c1 12.2-4.3 24.1-14.1 32.9C91.4 93 78.3 98 64 98z"/><path fill="#FF2D20" d="M64 24c-20.7 0-38 12.3-39.5 28-.9 9.6 3.2 18.7 10.8 25.2C43.5 84 53.3 88 64 88s20.5-4 28.7-10.8c7.6-6.5 11.7-15.6 10.8-25.2C102 36.3 84.7 24 64 24z"/></svg>
+          </div>
+          <span class="text-sm font-semibold text-dark-300 group-hover:text-white transition-colors">Laravel</span>
+        </div>
+      </div>
+
+      <!-- Additional tools -->
+      <div class="reveal-up mt-8 flex flex-wrap justify-center gap-3">
+        <span class="px-4 py-2 bg-dark-900/40 border border-dark-800/40 rounded-full text-xs font-medium text-dark-400 hover:text-dark-200 hover:border-dark-700 transition-all cursor-default">Git & GitHub</span>
+        <span class="px-4 py-2 bg-dark-900/40 border border-dark-800/40 rounded-full text-xs font-medium text-dark-400 hover:text-dark-200 hover:border-dark-700 transition-all cursor-default">VS Code</span>
+        <span class="px-4 py-2 bg-dark-900/40 border border-dark-800/40 rounded-full text-xs font-medium text-dark-400 hover:text-dark-200 hover:border-dark-700 transition-all cursor-default">Figma</span>
+        <span class="px-4 py-2 bg-dark-900/40 border border-dark-800/40 rounded-full text-xs font-medium text-dark-400 hover:text-dark-200 hover:border-dark-700 transition-all cursor-default">Node.js</span>
+        <span class="px-4 py-2 bg-dark-900/40 border border-dark-800/40 rounded-full text-xs font-medium text-dark-400 hover:text-dark-200 hover:border-dark-700 transition-all cursor-default">REST API</span>
+        <span class="px-4 py-2 bg-dark-900/40 border border-dark-800/40 rounded-full text-xs font-medium text-dark-400 hover:text-dark-200 hover:border-dark-700 transition-all cursor-default">MySQL</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROJECTS SECTION ============ -->
+  <section id="projects" class="py-24 lg:py-32 relative">
+    <div class="max-w-6xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="reveal-up mb-16 text-center">
+        <span class="text-xs uppercase tracking-[4px] font-semibold text-brand-500 mb-4 block">Portfolio</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+          Project<br />
+          <span class="text-dark-400">Terbaru</span>
+        </h2>
+        <p class="text-dark-400 max-w-lg mx-auto">
+          Beberapa project yang telah saya kerjakan. Setiap project dibangun dengan fokus pada kualitas dan detail.
+        </p>
+      </div>
+
+      <!-- Projects Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+
+        <!-- Project 1 -->
+        <div class="reveal-up project-card group relative bg-dark-900/40 border border-dark-800/50 rounded-2xl overflow-hidden hover:border-brand-600/30 transition-all duration-500 hover:-translate-y-1">
+          <!-- Project Image -->
+          <div class="relative h-48 overflow-hidden bg-gradient-to-br from-brand-600/20 to-brand-800/20">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-2xl bg-brand-600/20 border border-brand-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <i data-lucide="shopping-cart" class="w-10 h-10 text-brand-400"></i>
+              </div>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+          </div>
+
+          <!-- Project Info -->
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">E-Commerce Dashboard</h3>
+            <p class="text-dark-400 text-sm mb-4 leading-relaxed">Dashboard admin untuk mengelola produk, order, dan analytics penjualan secara real-time dengan interface yang intuitif.</p>
+
+            <!-- Tech Tags -->
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">React.js</span>
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">Tailwind</span>
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">Node.js</span>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex gap-3">
+              <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-brand-600/20">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Live Demo
+              </a>
+              <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 bg-dark-800/60 hover:bg-dark-700/80 border border-dark-700 text-dark-300 hover:text-white text-xs font-semibold rounded-lg transition-all duration-300">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 2 -->
+        <div class="reveal-up project-card group relative bg-dark-900/40 border border-dark-800/50 rounded-2xl overflow-hidden hover:border-brand-600/30 transition-all duration-500 hover:-translate-y-1">
+          <div class="relative h-48 overflow-hidden bg-gradient-to-br from-emerald-600/20 to-emerald-800/20">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-2xl bg-emerald-600/20 border border-emerald-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <i data-lucide="layout-dashboard" class="w-10 h-10 text-emerald-400"></i>
+              </div>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Task Management App</h3>
+            <p class="text-dark-400 text-sm mb-4 leading-relaxed">Aplikasi manajemen tugas dengan fitur drag & drop, filter, dan kolaborasi tim secara real-time.</p>
+
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">Next.js</span>
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">TypeScript</span>
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">Supabase</span>
+            </div>
+
+            <div class="flex gap-3">
+              <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-brand-600/20">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Live Demo
+              </a>
+              <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 bg-dark-800/60 hover:bg-dark-700/80 border border-dark-700 text-dark-300 hover:text-white text-xs font-semibold rounded-lg transition-all duration-300">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Project 3 -->
+        <div class="reveal-up project-card group relative bg-dark-900/40 border border-dark-800/50 rounded-2xl overflow-hidden hover:border-brand-600/30 transition-all duration-500 hover:-translate-y-1">
+          <div class="relative h-48 overflow-hidden bg-gradient-to-br from-violet-600/20 to-violet-800/20">
+            <div class="absolute inset-0 flex items-center justify-center">
+              <div class="w-20 h-20 rounded-2xl bg-violet-600/20 border border-violet-500/20 flex items-center justify-center group-hover:scale-110 transition-transform duration-500">
+                <i data-lucide="globe" class="w-10 h-10 text-violet-400"></i>
+              </div>
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-t from-dark-950 via-transparent to-transparent"></div>
+          </div>
+
+          <div class="p-6">
+            <h3 class="text-lg font-bold text-white mb-2 group-hover:text-brand-400 transition-colors">Company Landing Page</h3>
+            <p class="text-dark-400 text-sm mb-4 leading-relaxed">Website landing page perusahaan dengan desain modern, SEO optimized, dan performa loading yang sangat cepat.</p>
+
+            <div class="flex flex-wrap gap-2 mb-5">
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">HTML</span>
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">Tailwind</span>
+              <span class="px-2.5 py-1 bg-dark-800/60 rounded-lg text-[11px] font-medium text-dark-300">JavaScript</span>
+            </div>
+
+            <div class="flex gap-3">
+              <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 bg-brand-600 hover:bg-brand-500 text-white text-xs font-semibold rounded-lg transition-all duration-300 hover:shadow-lg hover:shadow-brand-600/20">
+                <i data-lucide="external-link" class="w-3.5 h-3.5"></i>
+                Live Demo
+              </a>
+              <a href="#" class="inline-flex items-center gap-1.5 px-4 py-2 bg-dark-800/60 hover:bg-dark-700/80 border border-dark-700 text-dark-300 hover:text-white text-xs font-semibold rounded-lg transition-all duration-300">
+                <i data-lucide="github" class="w-3.5 h-3.5"></i>
+                Source Code
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT SECTION ============ -->
+  <section id="contact" class="py-24 lg:py-32 relative">
+    <!-- Background -->
+    <div class="absolute inset-0 bg-gradient-to-b from-transparent via-dark-900/50 to-transparent"></div>
+
+    <div class="relative max-w-6xl mx-auto px-6">
+      <!-- Section Header -->
+      <div class="reveal-up mb-16 text-center">
+        <span class="text-xs uppercase tracking-[4px] font-semibold text-brand-500 mb-4 block">Kontak</span>
+        <h2 class="text-3xl sm:text-4xl lg:text-5xl font-bold text-white mb-4">
+          Mari Bekerja<br/>
+          <span class="text-dark-400">Sama</span>
+        </h2>
+        <p class="text-dark-400 max-w-lg mx-auto">
+          Punya project atau ide yang ingin diwujudkan? Jangan ragu untuk menghubungi saya. Saya siap membantu!
+        </p>
+      </div>
+
+      <!-- Contact Cards -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-4xl mx-auto mb-12">
+        <!-- Email -->
+        <a href="mailto:hello@sintech.dev" class="reveal-up group p-6 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-brand-600/30 hover:bg-dark-900/60 transition-all duration-500 hover:-translate-y-1">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-brand-600/10 flex items-center justify-center group-hover:bg-brand-600/20 group-hover:scale-110 transition-all duration-300">
+            <i data-lucide="mail" class="w-6 h-6 text-brand-500"></i>
+          </div>
+          <h3 class="text-white font-semibold mb-1">Email</h3>
+          <p class="text-dark-400 text-sm group-hover:text-brand-400 transition-colors">hello@sintech.dev</p>
+        </a>
+
+        <!-- WhatsApp -->
+        <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="reveal-up group p-6 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-emerald-600/30 hover:bg-dark-900/60 transition-all duration-500 hover:-translate-y-1">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-emerald-600/10 flex items-center justify-center group-hover:bg-emerald-600/20 group-hover:scale-110 transition-all duration-300">
+            <i data-lucide="message-circle" class="w-6 h-6 text-emerald-500"></i>
+          </div>
+          <h3 class="text-white font-semibold mb-1">WhatsApp</h3>
+          <p class="text-dark-400 text-sm group-hover:text-emerald-400 transition-colors">+62 812-3456-7890</p>
+        </a>
+
+        <!-- LinkedIn -->
+        <a href="https://linkedin.com/in/sintech" target="_blank" rel="noopener noreferrer" class="reveal-up group p-6 bg-dark-900/40 border border-dark-800/50 rounded-2xl text-center hover:border-blue-600/30 hover:bg-dark-900/60 transition-all duration-500 hover:-translate-y-1 sm:col-span-2 lg:col-span-1">
+          <div class="w-14 h-14 mx-auto mb-4 rounded-xl bg-blue-600/10 flex items-center justify-center group-hover:bg-blue-600/20 group-hover:scale-110 transition-all duration-300">
+            <i data-lucide="linkedin" class="w-6 h-6 text-blue-500"></i>
+          </div>
+          <h3 class="text-white font-semibold mb-1">LinkedIn</h3>
+          <p class="text-dark-400 text-sm group-hover:text-blue-400 transition-colors">linkedin.com/in/sintech</p>
+        </a>
+      </div>
+
+      <!-- CTA -->
+      <div class="reveal-up text-center">
+        <div class="inline-flex flex-col sm:flex-row items-center gap-4">
+          <a href="mailto:hello@sintech.dev" class="group inline-flex items-center gap-2 px-8 py-4 bg-brand-600 hover:bg-brand-500 text-white font-semibold rounded-full transition-all duration-300 hover:shadow-xl hover:shadow-brand-600/20 hover:-translate-y-0.5">
+            <i data-lucide="send" class="w-5 h-5 group-hover:translate-x-0.5 transition-transform"></i>
+            Kirim Email
+          </a>
+          <a href="https://github.com/sintech" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 px-8 py-4 bg-dark-900/50 hover:bg-dark-800/80 border border-dark-700 hover:border-dark-600 text-white font-semibold rounded-full transition-all duration-300 hover:-translate-y-0.5 backdrop-blur-sm">
+            <i data-lucide="github" class="w-5 h-5"></i>
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="py-8 border-t border-dark-800/50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+        <!-- Copyright -->
+        <p class="text-dark-500 text-sm">
+          &copy; <span id="current-year"></span> <span class="text-dark-300 font-medium">Sintech</span>. All rights reserved.
+        </p>
+
+        <!-- Social Links -->
+        <div class="flex items-center gap-4">
+          <a href="https://github.com/sintech" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-dark-900/50 border border-dark-800 flex items-center justify-center text-dark-500 hover:text-white hover:border-dark-600 transition-all duration-300 hover:-translate-y-0.5">
+            <i data-lucide="github" class="w-4 h-4"></i>
+          </a>
+          <a href="https://linkedin.com/in/sintech" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-dark-900/50 border border-dark-800 flex items-center justify-center text-dark-500 hover:text-white hover:border-dark-600 transition-all duration-300 hover:-translate-y-0.5">
+            <i data-lucide="linkedin" class="w-4 h-4"></i>
+          </a>
+          <a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer" class="w-9 h-9 rounded-lg bg-dark-900/50 border border-dark-800 flex items-center justify-center text-dark-500 hover:text-white hover:border-dark-600 transition-all duration-300 hover:-translate-y-0.5">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+
+        <!-- Back to top -->
+        <a href="#hero" class="text-dark-500 hover:text-brand-500 text-sm transition-colors flex items-center gap-1.5">
+          <i data-lucide="arrow-up" class="w-3.5 h-3.5"></i>
+          Kembali ke atas
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
